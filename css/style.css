@@ -265,8 +265,8 @@ ul, ol {
   position: relative;
   padding: 6.5rem 0 5.5rem;
   background: 
-    linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(240, 249, 255, 0.20) 45%, rgba(248, 250, 252, 0.85) 100%),
-    url('../images/hero_bg.jpg') center center / cover no-repeat;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(240, 249, 255, 0.18) 40%, rgba(248, 250, 252, 0.88) 100%),
+    url('../images/hero_bg_vertical.jpg') center top / cover no-repeat;
   overflow: hidden;
   border-bottom: 1px solid var(--border-color);
 }
