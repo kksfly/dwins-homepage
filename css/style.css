@@ -57,6 +57,7 @@ body {
   width: 100%;
   word-break: keep-all;
   overflow-wrap: break-word;
+  padding-top: var(--header-height);
 }
 
 img {
@@ -88,8 +89,11 @@ ul, ol {
    Header & Navigation
    ========================================================================== */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 1000;
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
