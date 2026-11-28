@@ -82,4 +82,18 @@ document.addEventListener('DOMContentLoaded', () => {
       closeMobileMenu();
     }
   });
+
+  // 스크롤 시 헤더에 입체적인 그림자(.scrolled) 추가하여 본문과 명확히 구분
+  const siteHeader = document.querySelector('.site-header');
+  const handleScroll = () => {
+    if (siteHeader) {
+      if (window.scrollY > 10) {
+        siteHeader.classList.add('scrolled');
+      } else {
+        siteHeader.classList.remove('scrolled');
+      }
+    }
+  };
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // 초기 로드 시 위치 반영
 });
