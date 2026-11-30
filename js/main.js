@@ -131,4 +131,52 @@ document.addEventListener('DOMContentLoaded', () => {
       setTheme(e.matches ? 'dark' : 'light');
     }
   });
+
+  // 스크롤 리빌 (Scroll Reveal / Fade-up on Scroll) 애니메이션
+  const initScrollReveal = () => {
+    // 본문 섹션 헤더, 카드, 배너, 콘텐츠 박스 자동 타겟팅
+    const targets = document.querySelectorAll(
+      '.section-header, .card, .partner-banner, .content-box, .table-card'
+    );
+
+    if (!targets.length) return;
+
+    // 그리드 내부 카드들에 순차적 딜레이(Stagger) 부여
+    document.querySelectorAll('.grid-2, .grid-3, .grid-4').forEach((grid) => {
+      const cards = grid.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        const delayClass = `scroll-delay-${(index % 4) + 1}`;
+        card.classList.add(delayClass);
+      });
+    });
+
+    targets.forEach((el) => {
+      el.classList.add('scroll-reveal');
+    });
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: '0px 0px -40px 0px', // 요소가 뷰포트 하단 40px 위로 들어올 때 트리거
+          threshold: 0.12,
+        }
+      );
+
+      targets.forEach((el) => revealObserver.observe(el));
+    } else {
+      // IntersectionObserver 미지원 환경 fallback
+      targets.forEach((el) => el.classList.add('is-visible'));
+    }
+  };
+
+  initScrollReveal();
 });
