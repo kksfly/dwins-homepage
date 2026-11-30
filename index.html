@@ -4,6 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ?
+        'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <meta name="description"
     content="INS Corp. (주식회사 인스보험중개) - 1999년 설립된 국내 최고의 독립계 보험 및 재보험 중개 법인. 글로벌 파트너 Assurex Global 독점 파트너.">
   <title>INS Corp. | Innovation & Solution</title>
@@ -13,7 +20,7 @@
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
   <!-- Custom Modern Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 
 <body>
@@ -89,14 +96,33 @@
         </div>
       </nav>
 
-      <!-- Mobile Hamburger Button -->
-      <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 토글" aria-expanded="false">
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </button>
+      <div class="header-controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" title="다크 모드로 전환">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="메뉴 토글" aria-expanded="false">
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -106,7 +132,7 @@
       <div class="hero-content">
         <div class="hero-badge">Insurance & Reinsurance Broker</div>
         <h1 class="hero-title">
-          Provide INNOVATION SOLUTION<br>TO YOU
+          Provide INNOVATION & SOLUTION<br>to you
         </h1>
         <p class="hero-desc">
           INS Corp.는 1999년 설립 이래 기업 고객의 다양한 리스크를 종합적으로 분석하여 최적의 위험관리 컨설팅과 보험 및 재보험 중개 솔루션을 제공하는 선도적인 전문 브로커리지 기업입니다.
@@ -115,30 +141,6 @@
           <a href="html/message.html" class="btn btn-primary">CEO MESSAGE</a>
           <a href="html/contacts.html" class="btn btn-secondary">CONTACT US</a>
           <a href="html/location.html" class="btn btn-secondary">LOCATION</a>
-        </div>
-
-        <!-- Core Values Banner -->
-        <div class="values-banner">
-          <div class="value-item">
-            <span class="value-dot"></span>
-            <span>Integrity</span>
-          </div>
-          <div class="value-item">
-            <span class="value-dot"></span>
-            <span>Pioneer Spirit</span>
-          </div>
-          <div class="value-item">
-            <span class="value-dot"></span>
-            <span>Passion</span>
-          </div>
-          <div class="value-item">
-            <span class="value-dot"></span>
-            <span>Diligence</span>
-          </div>
-          <div class="value-item">
-            <span class="value-dot"></span>
-            <span>Expertise</span>
-          </div>
         </div>
       </div>
     </div>
@@ -150,7 +152,7 @@
       <div class="section-header">
         <span class="section-badge">Our Services</span>
         <h2 class="section-title">전문적이고 차별화된 종합 위험관리 솔루션</h2>
-        <p class="section-desc">고객사의 비즈니스 환경과 잠재 리스크를 정밀 분석하여 최적의 브로킹 및 보상 서비스를 제공합니다.</p>
+        <p class="section-desc">고객사의 비즈니스 환경과 잠재 리스크를 정밀 분석하여 최적의 위험관리 솔루션을 제공합니다.</p>
       </div>
 
       <div class="grid-4">
@@ -161,7 +163,7 @@
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
           </div>
           <h3 class="card-title">Risk Management</h3>
-          <p class="card-desc">기업의 물적, 인적, 배상책임 등 잠재된 위험을 사전에 식별·측정하고 최적화된 리스크 헤지 전략을 수립합니다.</p>
+          <p class="card-desc">기업의 물적, 인적, 배상책임 등 잠재된 위험을 사전에 식별·측정하여 최적화된 위험관리 전략을 제공합니다.</p>
           <a href="html/service.html" class="card-link">자세히 보기 &rarr;</a>
         </div>
 
@@ -215,13 +217,13 @@
       <div class="section-header">
         <span class="section-badge">Business Line</span>
         <h2 class="section-title">산업별 특화 비즈니스 라인</h2>
-        <p class="section-desc">전문 지식과 풍부한 실무 경험을 갖춘 부서별 전담 인력이 맞춤형 위험관리 서비스를 제공합니다.</p>
+        <p class="section-desc">전문 지식과 풍부한 실무 경험을 갖춘 부서별 전담 인력이 고객사에 최적화된 기업보험 서비스를 제공합니다.</p>
       </div>
 
       <div class="grid-4">
         <div class="card">
           <h3 class="card-title">Property & Treaty</h3>
-          <p class="card-desc">기업 재산종합보험, 화재보험 및 재보험 조약 체결을 통한 자산 보호</p>
+          <p class="card-desc">기업 재산종합보험, 화재보험 및 국내외 재보험 체결을 통한 자산 보호</p>
           <a href="html/property.html" class="card-link">상세 안내 &rarr;</a>
         </div>
         <div class="card">
@@ -254,7 +256,10 @@
         </div>
         <div class="partner-logo-box">
           <a href="html/assurex.html" title="Assurex Global 자세히 보기">
-            <img src="images/assurex_global_official.png" alt="Assurex Global" style="max-height: 48px; width: auto;">
+            <img src="images/assurex_global_official.png" alt="Assurex Global" class="logo-light"
+              style="max-height: 48px; width: auto;">
+            <img src="images/assurex_global_white.png" alt="Assurex Global" class="logo-dark"
+              style="max-height: 48px; width: auto;">
           </a>
         </div>
       </div>
@@ -304,7 +309,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 
 </html>
