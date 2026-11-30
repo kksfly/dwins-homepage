@@ -132,19 +132,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 스크롤 리빌 (Scroll Reveal / Fade-up on Scroll) 애니메이션
+  // 스크롤 리빌 (Scroll Reveal / Fade-up on Scroll) 애니메이션 - 오직 첫 페이지(index.html)에만 적용
   const initScrollReveal = () => {
-    // business_line.html 및 no-scroll-reveal 페이지는 본문 애니메이션 제외
-    if (
-      document.body.classList.contains('no-scroll-reveal') ||
-      window.location.pathname.endsWith('business_line.html')
-    ) {
+    // 첫 페이지(index.html / body.page-home)가 아니면 애니메이션을 실행하지 않음
+    const isHomePage =
+      document.body.classList.contains('page-home') ||
+      window.location.pathname.endsWith('index.html') ||
+      window.location.pathname.endsWith('/') ||
+      window.location.pathname === '';
+
+    if (!isHomePage) {
       return;
     }
 
-    // 본문 섹션 헤더, 카드, 배너, 콘텐츠 박스 자동 타겟팅
+    // 첫 페이지 본문 섹션 헤더, 카드, 네트워크 맵, 파트너 배너 타겟팅
     const targets = document.querySelectorAll(
-      '.section-header, .card, .partner-banner, .content-box, .table-card'
+      '.section-header, .card, .network-map-card, .partner-banner'
     );
 
     if (!targets.length) return;

@@ -818,13 +818,19 @@ ul, ol {
   width: auto;
 }
 
+.partner-logo-box img.logo-verspieren {
+  max-height: 92px;
+}
+
 .partner-logo-box .logo-dark,
-.assurex-logo-wrapper .logo-dark {
+.assurex-logo-wrapper .logo-dark,
+.verspieren-logo-wrapper .logo-dark {
   display: none !important;
 }
 
 .partner-logo-box .logo-light,
-.assurex-logo-wrapper .logo-light {
+.assurex-logo-wrapper .logo-light,
+.verspieren-logo-wrapper .logo-light {
   display: block;
 }
 
@@ -1556,12 +1562,14 @@ ul, ol {
 }
 
 [data-theme="dark"] .partner-logo-box .logo-light,
-[data-theme="dark"] .assurex-logo-wrapper .logo-light {
+[data-theme="dark"] .assurex-logo-wrapper .logo-light,
+[data-theme="dark"] .verspieren-logo-wrapper .logo-light {
   display: none !important;
 }
 
 [data-theme="dark"] .partner-logo-box .logo-dark,
-[data-theme="dark"] .assurex-logo-wrapper .logo-dark {
+[data-theme="dark"] .assurex-logo-wrapper .logo-dark,
+[data-theme="dark"] .verspieren-logo-wrapper .logo-dark {
   display: block !important;
 }
 
@@ -1825,12 +1833,9 @@ ul, ol {
   }
 }
 
-/* 애니메이션 제외 페이지 (business_line.html 등) */
-body.no-scroll-reveal .scroll-reveal,
-.no-scroll-reveal .scroll-reveal,
-.no-scroll-reveal .card,
-.no-scroll-reveal .content-box,
-.no-scroll-reveal .table-card {
+/* 스크롤 리빌 애니메이션은 첫 페이지(body.page-home)에서만 활성화하며, 나머지 모든 서브페이지는 즉시 정적 표시 */
+body:not(.page-home) .scroll-reveal,
+body.no-scroll-reveal .scroll-reveal {
   opacity: 1 !important;
   transform: none !important;
   transition: none !important;
