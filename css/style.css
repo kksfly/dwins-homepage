@@ -1162,6 +1162,106 @@ ul, ol {
 }
 
 /* ==========================================================================
+   Home Page Overview Components (Network & Contribution Preview)
+   ========================================================================== */
+.network-map-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all var(--transition-normal);
+}
+
+.network-map-img {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto 1.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.network-map-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.network-map-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 860px;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.network-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.network-stat-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--brand-blue);
+  line-height: 1.2;
+}
+
+.network-stat-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+/* Social Contribution Mini Card */
+.contrib-card-mini {
+  padding: 0 !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.contrib-card-mini .contrib-img-box {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: var(--border-light);
+}
+
+.contrib-card-mini .contrib-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.contrib-card-mini:hover .contrib-img-box img {
+  transform: scale(1.06);
+}
+
+.contrib-card-mini .contrib-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.contrib-card-mini .card-title {
+  margin-bottom: 0.75rem;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .site-footer {
@@ -1427,9 +1527,14 @@ ul, ol {
 [data-theme="dark"] .card,
 [data-theme="dark"] .content-box,
 [data-theme="dark"] .table-card,
-[data-theme="dark"] .values-banner {
+[data-theme="dark"] .values-banner,
+[data-theme="dark"] .network-map-card {
   background-color: #1e293b;
   border-color: #334155;
+}
+
+[data-theme="dark"] .network-map-stats {
+  border-top-color: #334155;
 }
 
 [data-theme="dark"] .partner-banner {
@@ -1718,4 +1823,15 @@ ul, ol {
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* 애니메이션 제외 페이지 (business_line.html 등) */
+body.no-scroll-reveal .scroll-reveal,
+.no-scroll-reveal .scroll-reveal,
+.no-scroll-reveal .card,
+.no-scroll-reveal .content-box,
+.no-scroll-reveal .table-card {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }

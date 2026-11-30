@@ -134,6 +134,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 스크롤 리빌 (Scroll Reveal / Fade-up on Scroll) 애니메이션
   const initScrollReveal = () => {
+    // business_line.html 및 no-scroll-reveal 페이지는 본문 애니메이션 제외
+    if (
+      document.body.classList.contains('no-scroll-reveal') ||
+      window.location.pathname.endsWith('business_line.html')
+    ) {
+      return;
+    }
+
     // 본문 섹션 헤더, 카드, 배너, 콘텐츠 박스 자동 타겟팅
     const targets = document.querySelectorAll(
       '.section-header, .card, .partner-banner, .content-box, .table-card'
